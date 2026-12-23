@@ -87,6 +87,18 @@ ul{list-style:none;margin:0;padding:0}
 .add input:focus{outline:0}
 .field{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 10px;font-size:16px;min-height:40px}
 .empty{color:var(--dim);padding:28px 8px;text-align:center}
+.comp-summary{margin:18px 0 6px;color:var(--dim);font-size:13px}.comp-summary strong{font-size:20px;color:var(--ink);margin-right:4px}
+.comp-list{display:grid;gap:12px;margin-top:16px}
+.comp-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.comp-top,.comp-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.comp-category,.comp-deadline{font-size:12px;color:var(--dim)}
+.comp-card h2{font-size:17px;line-height:1.35;margin:8px 0}.comp-card h2 a{color:var(--ink);text-decoration:none}.comp-card h2 a:hover{color:var(--accent)}
+.comp-meta,.comp-notes{font-size:13px;color:var(--dim);margin:6px 0}
+.comp-bottom{border-top:1px solid var(--line);padding-top:10px;margin-top:12px;align-items:flex-end}
+.comp-bottom>span{font-size:11px;color:var(--dim);max-width:65%}
+.comp-status{width:auto;min-width:130px;min-height:34px;font-size:13px;padding:5px 8px}
+.comp-footnote{font-size:12px;color:var(--dim);margin-top:18px}
+@media(max-width:600px){.comp-card{padding:13px}.comp-bottom{align-items:flex-start;flex-direction:column}.comp-bottom>span{max-width:none}.comp-status{width:100%}.comp-card h2{font-size:16px}}
 .link{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
 .link:hover{background:var(--hover)}
 .link span:nth-of-type(1){flex:1;min-width:0}
@@ -171,7 +183,7 @@ dialog button:not(.swatch){min-height:40px;padding:0 14px;border-radius:8px;bord
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const P={today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>',upcoming:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',projects:'<path d="M4 5v6.500l8.500 8.500 7.500-7.500L11.500 4H5a1 1 0 0 0-1 1z"/><circle cx="8.500" cy="8.500" r="1.200"/>',notes:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',side:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9 5v14"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',move:'<path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/>',home:'<path d="M4 11 12 4l8 7M6 9.500V20h12V9.500M10 20v-5h4v5"/>',theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>'};
+const P={today:'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/>',upcoming:'<rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/>',projects:'<path d="M4 5v6.500l8.500 8.500 7.500-7.500L11.500 4H5a1 1 0 0 0-1 1z"/><circle cx="8.500" cy="8.500" r="1.200"/>',notes:'<path d="M6 3h9l4 4v14H6zM9 11h7M9 15h7"/>',award:'<circle cx="12" cy="8" r="5"/><path d="m8.5 12-1 9 4.5-2.5 4.5 2.5-1-9"/>',search:'<circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/>',plus:'<path d="M12 5v14M5 12h14"/>',side:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M9 5v14"/>',x:'<path d="m6 6 12 12M18 6 6 18"/>',check:'<path d="m5 12.500 4.500 4.500L19 7.500"/>',move:'<path d="M7 4v13M4 14l3 3 3-3M17 20V7M14 10l3-3 3 3"/>',home:'<path d="M4 11 12 4l8 7M6 9.500V20h12V9.500M10 20v-5h4v5"/>',theme:'<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>'};
 const ic=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${P[n]}</svg>`;
 const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const day=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
@@ -191,6 +203,14 @@ const seed=()=>{const t=(id,title,date,project='',o={})=>({id,title,date,project
 let db;try{db=JSON.parse(localStorage.getItem('daylist1'))}catch(e){}
 if(!db||!db.tasks)db=seed();
 db.projects=db.projects||{studio:'Studio',home:'Home',trip:'Year-end trip'};
+if(!Array.isArray(db.competitions))db.competitions=[
+{id:'animayo-2027',name:'Animayo 2027 International Poster Competition',category:'Poster design',deadline:'2026-12-31',deadlineNote:'23:59 Canary Islands time · 1 Jan, 7:59 AM Brunei time',fee:'Free',status:'Considering',eligibility:'Worldwide · age 16+ · up to 5 designs',notes:'Official festival poster. Submit portrait 50 × 70 cm and landscape 100 × 50 cm. No generative AI; editable files required if shortlisted. Prize: €500 gross.',url:'https://www.animayo.com/pdf/Bases_Concurso_Carteles_2027_en.pdf?id=1574561841'},
+{id:'raisetalks-mascot',name:'RaiseTalks Mascot Contest',category:'Mascot / character design',deadline:'2027-01-14',deadlineNote:'23:59 Dubai time · 15 Jan, 3:59 AM Brunei time',fee:'Free',status:'Considering',eligibility:'Worldwide · age 18+ · original unpublished work',notes:'One square image, minimum 2000 × 2000 px. Up to 2 entries. AI-generated artwork not accepted. $1,000 prize pool; winner also gets a paid mascot-development contract and assigns rights under that contract.',url:'https://raisetalks.com/mascot-contest/'},
+{id:'bipb-2027',name:'4th B.I. International Poster Art Biennale',category:'Poster design',deadline:'2027-01-31',deadlineNote:'24:00 Korea time (GMT+9)',fee:'Not stated',status:'Considering',eligibility:'Open to all participants · up to 3 posters',notes:'Categories: Cultural, Public Service, Commercial, Art and AI Creative. JPEG, 960 px height, RGB, 72 ppi. Artists retain ownership; organiser may reproduce entries for exhibition and promotion.',url:'https://www.gallerybi.com/157'},
+{id:'rgd-branding-2027',name:'RGD 2027 Branding Awards',category:'Logo / branding / identity',deadline:'2027-01-29',deadlineNote:'Late deadline; late fee applies after 15 Jan',fee:'CAD $95 per entry for non-members + 13% tax',status:'Considering',eligibility:'Worldwide · freelancers, solo designers, studios and students',notes:'Conceptual projects accepted. Work completed between 1 Jan 2022 and 1 Jan 2027. Categories include Brand Identity, Logo/Wordmark, Rebrand/Refresh and Branding Programs.',url:'https://rgd.ca/articles/enter-the-rgds-2027-branding-awards'},
+{id:'usipb-2027',name:'United States International Poster Biennial 2027',category:'Poster design',deadline:'2027-02-28',deadlineNote:'Closing date; timezone not specified',fee:'Check entry portal',status:'Considering',eligibility:'Worldwide · design students, graphic designers, artists and visual communicators',notes:'Posters created between 5 May 2025 and 28 Feb 2027. Categories include Social, Cultural, Motion, Chicago 190 and LA United Through Sports. Selected works exhibited and published in the catalogue.',url:'https://www.usipb.com/2027'},
+{id:'bicebe-2027',name:'BICeBé 2027 International Poster Biennial',category:'Poster design',deadline:'2027-04-02',deadlineNote:'23:59 Bolivia time (GMT−4) · 3 Apr, 11:59 AM Brunei time',fee:'Free',status:'Considering',eligibility:'Worldwide · graphic designers, artists, photographers and students',notes:'Up to 12 posters total. Published work categories: Cultural, Social, Advertising and Motion. Unpublished category: “The Unmeasured”. Work produced between Apr 2025 and Apr 2027.',url:'https://bicebebolivia.com/wp-content/uploads/2026/12/POSTER_CALL_BICeBe2027.pdf'}
+];
 const PROJECTS=db.projects;
 const HUES={Red:'#ff453a',Orange:'#ff9f0a',Yellow:'#ffd60a',Green:'#32d74b',Blue:'#0a84ff',Purple:'#bf5af2',Grey:'#98989d'};
 db.colors=db.colors||{studio:'Blue',home:'Green',trip:'Orange'};
@@ -220,6 +240,17 @@ function home(){const by=(a,b)=>a.date.localeCompare(b.date),due=open().filter(t
  +box('Tags','projects',Object.entries(PROJECTS).map(([k,n])=>`<button class="link" data-go="p:${k}">${dot(k)}<span class="text">${esc(n)}</span><small>${open().filter(t=>t.project===k).length}</small></button>`).join('')||none('No tags yet.'))
  +box('Notes','notes',db.notes.slice(0,3).map(n=>`<button class="link" data-note="${n.id}"><span>${esc(n.title)||'Untitled'}<small>${esc(n.body)||'Empty note'}</small></span></button>`).join('')||none('No notes yet.'))
  +`</div></div>`}
+function competitionView(){
+ const items=db.competitions.slice().sort((a,b)=>a.deadline.localeCompare(b.deadline));
+ const active=items.filter(c=>!['Submitted','Won','Passed'].includes(c.status));
+ const cards=items.map(c=>{
+  const late=c.deadline<TODAY&&!['Submitted','Won','Passed'].includes(c.status);
+  const d=new Date(c.deadline+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const opts=['Considering','Preparing','Submitted','Won','Passed'].map(v=>'<option '+(c.status===v?'selected':'')+'>'+v+'</option>').join('');
+  return '<article class="comp-card"><div class="comp-top"><span class="comp-category">'+esc(c.category)+'</span><span class="comp-deadline '+(late?'late':'')+'">'+(late?'Deadline passed':'Deadline · '+d)+'</span></div><h2><a href="'+esc(c.url)+'" target="_blank" rel="noopener">'+esc(c.name)+'</a></h2><p class="comp-meta">'+esc(c.fee)+' · '+esc(c.eligibility)+'</p><p class="comp-notes">'+esc(c.notes)+'</p><div class="comp-bottom"><span>'+esc(c.deadlineNote||'')+'</span><select class="field comp-status" data-comp-status="'+esc(c.id)+'" aria-label="Competition status">'+opts+'</select></div></article>';
+ }).join('');
+ return '<div class="comp-summary"><strong>'+active.length+'</strong> upcoming opportunities <span>· '+items.length+' tracked</span></div><p class="sub">Logo, branding, poster and mascot opportunities. Update each status as you go.</p><div class="comp-list">'+cards+'</div><p class="comp-footnote">Status changes in this first version are saved in this browser only. Cross-device sync still needs to be connected.</p>';
+}
 function content(){
  if(view==='home')return home();
  if(view==='today'){const due=open().filter(t=>t.date&&t.date<=TODAY),done=db.tasks.filter(t=>t.done&&t.date&&t.date<=TODAY);
@@ -232,24 +263,25 @@ function content(){
  if(view==='projects')return `<button class="link" data-newproject style="color:var(--accent)">${ic('plus')}<span>New tag</span></button>`+Object.entries(PROJECTS).map(([k,n])=>`<button class="link" data-go="p:${k}">${dot(k)}<span class="text">${esc(n)}</span><small>${open().filter(t=>t.project===k).length} open</small></button>`).join('')+`<div class="mobile-only"><h3 style="align-items:center">Notes<button data-newnote style="color:var(--accent);min-height:44px">New note</button></h3>${db.notes.map(n=>`<button class="link" data-note="${n.id}">${ic('notes')}<span>${esc(n.title)||'Untitled'}<small>${esc(n.body)||'Empty note'}</small></span></button>`).join('')||'<p class="empty">No notes yet.</p>'}</div>`+`<button class="link mobile-only" data-backup>${ic('move')}<span>Move data</span></button>`;
  if(view.startsWith('p:')){const list=db.tasks.filter(t=>t.project===view.slice(2));
   return `<div class="swatches" role="group" aria-label="Tag colour">${swatches(db.colors[view.slice(2)],'data-color')}</div>`+addBar()+(group('Open',list.filter(t=>!t.done),true)||'<p class="empty">No open tasks with this tag.</p>')+group('Completed',list.filter(t=>t.done),true)}
+ if(view==='competitions')return competitionView();
  if(view==='notes')return db.notes.map(n=>`<button class="link" data-note="${n.id}">${ic('notes')}<span>${esc(n.title)||'Untitled'}<small>${esc(n.body)||'Empty note'}</small></span></button>`).join('')||'<p class="empty">No notes yet. Use the plus button to write one.</p>';
  return `<input class="field" id="q" type="search" placeholder="Search tasks and notes" aria-label="Search tasks and notes" value="${esc(q)}"><div id="results">${results()}</div>`}
 function results(){const s=q.trim().toLowerCase();if(!s)return '<p class="empty">Type a word from a task or note.</p>';
  const t=db.tasks.filter(t=>(t.title+' '+t.notes).toLowerCase().includes(s)),n=db.notes.filter(n=>(n.title+' '+n.body).toLowerCase().includes(s));
  return group('Tasks',t,true)+(n.length?'<h3>Notes</h3>'+n.map(n=>`<button class="link" data-note="${n.id}">${ic('notes')}<span>${esc(n.title)}<small>${esc(n.body)}</small></span></button>`).join(''):'')||`<p class="empty">No matches for “${esc(q)}”.</p>`}
 
-const TITLES={home:'Home',today:'Today',upcoming:'Upcoming',projects:'Tags',notes:'Notes',search:'Search'};
+const TITLES={home:'Home',today:'Today',upcoming:'Upcoming',competitions:'Competitions',projects:'Tags',notes:'Notes',search:'Search'};
 function theme(){let t;try{t=localStorage.getItem('daylist-theme')}catch(e){}t=mode||t;return t==='light'||t==='dark'?t:host||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}
 let mode,host=document.documentElement.getAttribute('data-theme');
 function setTheme(m){mode=m;const r=document.documentElement,v=m;r.setAttribute('data-theme',v);try{localStorage.setItem('daylist-theme',m)}catch(e){}}
 function render(){
  const nav=(k,label,icon,count)=>`<button class="nav" data-go="${k}" ${view===k?'aria-current="page"':''} title="${label}">${icon}<span class="lbl">${label}</span>${count?`<span class="count">${count}</span>`:''}</button>`;
  $('side').innerHTML=`<button class="icon" data-collapse aria-label="Collapse sidebar" title="Collapse sidebar (\\)">${ic('side')}</button>`
-  +nav('search','Search',ic('search'))+nav('home','Home',ic('home'))+nav('today','Today',ic('today'),open().filter(t=>t.date&&t.date<=TODAY).length)+nav('upcoming','Upcoming',ic('upcoming'))+nav('projects','Tags',ic('projects'))+nav('notes','Notes',ic('notes'))
+  +nav('search','Search',ic('search'))+nav('home','Home',ic('home'))+nav('today','Today',ic('today'),open().filter(t=>t.date&&t.date<=TODAY).length)+nav('upcoming','Upcoming',ic('upcoming'))+nav('competitions','Competitions',ic('award'),db.competitions.filter(c=>c.deadline>=TODAY&&!['Submitted','Won','Passed'].includes(c.status)).length)+nav('projects','Tags',ic('projects'))+nav('notes','Notes',ic('notes'))
   +`<div class="projects"><h2>Tags<button class="icon" data-newproject aria-label="New tag" title="New tag">${ic('plus')}</button></h2>${Object.entries(PROJECTS).map(([k,n])=>nav('p:'+k,esc(n),dot(k))).join('')}</div>`
   +`<button class="nav backup" data-backup style="margin-top:auto" title="Move data">${ic('move')}<span class="lbl">Move data</span></button>`
   +`<div class="theme" role="group" aria-label="Appearance">${['light','dark'].map(m=>`<button data-theme-set="${m}" aria-pressed="${theme()===m}">${m[0].toUpperCase()+m.slice(1)}</button>`).join('')}</div>`;
- $('tabs').innerHTML=['home','today','upcoming','projects'].map(k=>`<button data-go="${k}" ${view===k||k==='projects'&&(view==='notes'||view.startsWith('p:'))?'aria-current="page"':''}>${ic(k)}${TITLES[k]}</button>`).join('');
+ $('tabs').innerHTML=['home','today','competitions','projects'].map(k=>`<button data-go="${k}" ${view===k||k==='projects'&&(view==='notes'||view.startsWith('p:'))?'aria-current="page"':''}>${ic(k)}${TITLES[k]}</button>`).join('');
  const h=new Date().getHours();
  const title=view==='home'?(h<12?'Good morning':h<18?'Good afternoon':'Good evening'):TITLES[view]||esc(PROJECTS[view.slice(2)]);
  $('main').innerHTML=`<div class="col ${view==='home'?'wide':''}"><header>${view.startsWith('p:')||view==='notes'?'<button class="icon phone" data-go="projects" aria-label="Back to tags">‹</button>':''}<h1>${title}</h1>${view.startsWith('p:')?'<button data-rename style="color:var(--accent);min-height:44px;padding:0 8px">Rename</button>':''}${view==='notes'?`<button class="icon" data-newnote aria-label="New note">${ic('plus')}</button>`:''}<button class="icon phone" data-go="search" aria-label="Search">${ic('search')}</button><button class="icon phone" data-appearance aria-label="Change appearance">${ic('theme')}</button></header>
@@ -302,13 +334,13 @@ $('cno').onclick=()=>$('confirm').close();
 $('bclose').onclick=()=>$('bdialog').close();
 $('bcopy').onclick=()=>{const x=$('btext'),manual=()=>{x.select();$('bmsg').textContent='Text selected. Copy it from the box.'};try{navigator.clipboard.writeText(x.value).then(()=>$('bmsg').textContent='Copied',manual)}catch(e){manual()}};
 const valid=d=>{const key=k=>/^\w+$/.test(k),id=x=>Number.isInteger(x.id),str=v=>typeof v==='string';
- return d&&Array.isArray(d.tasks)&&Array.isArray(d.notes)&&Number.isInteger(d.next)&&d.projects&&d.colors&&Object.entries(d.projects).every(([k,v])=>key(k)&&str(v))
+ return d&&Array.isArray(d.tasks)&&Array.isArray(d.notes)&&(d.competitions===undefined||Array.isArray(d.competitions))&&Number.isInteger(d.next)&&d.projects&&d.colors&&Object.entries(d.projects).every(([k,v])=>key(k)&&str(v))
  &&d.tasks.every(t=>id(t)&&str(t.title)&&str(t.notes)&&/^(\d{4}-\d\d-\d\d)?$/.test(t.date)&&(t.project===''||key(t.project)))&&d.notes.every(n=>id(n)&&str(n.title)&&str(n.body))};
 $('btext').oninput=()=>{$('brestore').textContent='Restore';$('bmsg').textContent=''};
 $('brestore').onclick=()=>{let d;try{d=JSON.parse($('btext').value)}catch(e){}
  if(!valid(d))return $('bmsg').textContent='That text is not a complete Daylist backup.';
  if($('brestore').textContent==='Restore'){$('brestore').textContent='Replace data';return $('bmsg').textContent='This replaces what is in the app here. Tap again to confirm.'}
- for(const k in PROJECTS)delete PROJECTS[k];Object.assign(PROJECTS,d.projects);db={...d,projects:PROJECTS};const ok=save();$('bdialog').close();go('today');toast(ok?'Data restored':'Restored, but this browser cannot save it')};
+ for(const k in PROJECTS)delete PROJECTS[k];Object.assign(PROJECTS,d.projects);db={...d,competitions:d.competitions||[],projects:PROJECTS};const ok=save();$('bdialog').close();go('today');toast(ok?'Data restored':'Restored, but this browser cannot save it')};
 $('pno').onclick=()=>$('pdialog').close();
 document.addEventListener('submit',e=>{e.preventDefault();
  if(e.target.id==='pform'){const name=$('pname').value.trim();if(!name)return;if(editing){PROJECTS[editing]=name;save();$('pdialog').close();return render()}const k='c'+db.next++;PROJECTS[k]=name;db.colors[k]=pick;save();$('pdialog').close();return go('p:'+k)}
@@ -318,6 +350,7 @@ document.addEventListener('submit',e=>{e.preventDefault();
  if(m){const w=m[1].toLowerCase();date=day(w==='tomorrow'?1:0);evening=w==='tonight';s=s.slice(0,m.index)}
  db.tasks.push({id:db.next++,title:s,date,evening,project:view.startsWith('p:')?view.slice(2):'',notes:'',done:false});save();render();$('new').focus();
  if(view==='today'&&date>TODAY||view==='home'&&date>TODAY||view==='upcoming'&&date<=TODAY)toast('Added for '+nice(date))});
+document.addEventListener('change',e=>{const x=e.target;if(x.dataset.compStatus){const c=db.competitions.find(c=>c.id===x.dataset.compStatus);if(c){c.status=x.value;save();render();toast('Competition status updated')}}});
 document.addEventListener('input',e=>{const x=e.target;
  if(x.id==='q'){q=x.value;$('results').innerHTML=results();return}
  if(!x.dataset.f||!sel)return;const o=sel.type==='task'?task(sel.id):note(sel.id);
